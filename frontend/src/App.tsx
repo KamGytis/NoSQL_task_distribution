@@ -10,6 +10,7 @@ import Projects from './pages/Projects'
 import Register from './pages/Register'
 import Reports from './pages/Reports'
 import Search from './pages/Search'
+import Settings from './pages/Settings'
 
 export default function App() {
     return (
@@ -23,6 +24,7 @@ export default function App() {
                     <Route path="/projects/:id/backlog" element={<Backlog />} />
                     <Route path="/projects/:id/search" element={<Search />} />
                     <Route path="/projects/:id/reports" element={<Reports />} />
+                    <Route path="/settings" element={<Settings />} />
                     <Route path="/issues/:key" element={<IssueDetail />} />
                     <Route path="/projects/:id/settings" element={<ProjectSettings />} />
                 </Route>

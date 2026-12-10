@@ -17,9 +17,9 @@ export default function AppLayout() {
                     Tracker
                 </Link>
                 <div className="header-right">
-          <span>
-            {user?.firstName} {user?.lastName}
-          </span>
+                    <Link to="/settings" className="header-user" title="Settings">
+                        {user?.firstName} {user?.lastName}
+                    </Link>
                     <button type="button" className="btn-secondary btn-small" onClick={onLogout}>
                         Log out
                     </button>
