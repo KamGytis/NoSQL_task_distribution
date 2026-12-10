@@ -57,6 +57,67 @@ class ElasticsearchGatewayTest {
         assertStatus(() -> gateway.search(Map.of()), 503);
     }
 
+    @Test
+    void createsMissingIndexWithItsMapping() throws Exception {
+        HttpResponse<String> missing = respond(404, "");
+        HttpResponse<String> created = respond(200, "{\"acknowledged\":true}");
+        when(http.send(any(HttpRequest.class), any(HttpResponse.BodyHandler.class)))
+                .thenReturn(missing, created);
+
+        gateway.ensureIndex();
+
+        var captured = ArgumentCaptor.forClass(HttpRequest.class);
+        verify(http, times(2)).send(captured.capture(), any(HttpResponse.BodyHandler.class));
+        HttpRequest put = captured.getAllValues().get(1);
+        assertThat(captured.getAllValues().get(0).method()).isEqualTo("HEAD");
+        assertThat(put.method()).isEqualTo("PUT");
+        assertThat(put.uri().toString()).isEqualTo("http://localhost:9200/issues-test");
+        assertThat(put.bodyPublisher().orElseThrow().contentLength()).isPositive();
+    }
+
+    @Test
+    void existingIndexIsCheckedOnlyOnce() throws Exception {
+        reply(200, "");
+
+        gateway.ensureIndex();
+        gateway.ensureIndex();
+
+        verify(http, times(1)).send(any(HttpRequest.class), any(HttpResponse.BodyHandler.class));
+    }
+
+    @Test
+    void indexCreatedByAnotherInstanceIsAccepted() throws Exception {
+        HttpResponse<String> missing = respond(404, "");
+        HttpResponse<String> exists = respond(400,
+                "{\"error\":{\"type\":\"resource_already_exists_exception\"}}");
+        when(http.send(any(HttpRequest.class), any(HttpResponse.BodyHandler.class)))
+                .thenReturn(missing, exists);
+
+        gateway.ensureIndex();
+    }
+
+    @Test
+    void unreachableClusterLeavesIndexUnchecked() throws Exception {
+        reply(503, "");
+
+        assertStatus(gateway::ensureIndex, 503);
+        assertStatus(gateway::ensureIndex, 503);
+        verify(http, times(2)).send(any(HttpRequest.class), any(HttpResponse.BodyHandler.class));
+    }
+
+    @Test
+    void mappingResourceIsOnTheClasspath() {
+        assertThat(getClass().getClassLoader().getResource(ElasticsearchGateway.MAPPING_RESOURCE)).isNotNull();
+    }
+
+    @SuppressWarnings("unchecked")
+    private static HttpResponse<String> respond(int status, String body) {
+        HttpResponse<String> r = mock(HttpResponse.class);
+        when(r.statusCode()).thenReturn(status);
+        when(r.body()).thenReturn(body);
+        return r;
+    }
+
     private void reply(int status, String body) throws Exception {
         when(response.statusCode()).thenReturn(status);
         when(response.body()).thenReturn(body);
