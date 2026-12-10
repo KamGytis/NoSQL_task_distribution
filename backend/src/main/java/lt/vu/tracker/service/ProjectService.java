@@ -5,13 +5,20 @@ import lt.vu.tracker.dto.request.CreateProjectRequest;
 import lt.vu.tracker.dto.request.UpdateProjectRequest;
 import lt.vu.tracker.dto.response.MemberResponse;
 import lt.vu.tracker.dto.response.ProjectResponse;
+import lt.vu.tracker.model.Issue;
 import lt.vu.tracker.model.Project;
 import lt.vu.tracker.model.ProjectMember;
 import lt.vu.tracker.model.User;
 import lt.vu.tracker.model.enums.ProjectRole;
+import lt.vu.tracker.repository.CommentRepository;
 import lt.vu.tracker.repository.InvitationRepository;
+import lt.vu.tracker.repository.IssueRepository;
+import lt.vu.tracker.repository.NotificationRepository;
 import lt.vu.tracker.repository.ProjectRepository;
+import lt.vu.tracker.repository.SavedFilterRepository;
+import lt.vu.tracker.repository.SprintRepository;
 import lt.vu.tracker.repository.UserRepository;
+import lt.vu.tracker.repository.WorklogRepository;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -30,6 +37,14 @@ public class ProjectService {
     private final InvitationRepository invitationRepository;
     private final UserRepository userRepository;
     private final PermissionService permissionService;
+    private final IssueRepository issueRepository;
+    private final SprintRepository sprintRepository;
+    private final CommentRepository commentRepository;
+    private final WorklogRepository worklogRepository;
+    private final SavedFilterRepository savedFilterRepository;
+    private final NotificationRepository notificationRepository;
+    private final IssueHistoryService historyService;
+    private final ProjectReadCache projectReadCache;
 
     public ProjectResponse create(CreateProjectRequest req, User current) {
         if (projectRepository.existsByKey(req.key())) {
@@ -70,8 +85,21 @@ public class ProjectService {
 
     public void delete(String projectId, User current) {
         Project project = permissionService.requireRole(projectId, current.getId(), ProjectRole.ADMIN);
-        invitationRepository.deleteByProjectId(project.getId());
+        String id = project.getId();
+        // The project goes first so nobody can open it or add to it while the rest is removed.
         projectRepository.delete(project);
+        List<Issue> issues = issueRepository.findByProjectIdOrderByCreatedAtDesc(id);
+        issueRepository.deleteByProjectId(id);
+        sprintRepository.deleteByProjectId(id);
+        commentRepository.deleteByProjectId(id);
+        worklogRepository.deleteByProjectId(id);
+        invitationRepository.deleteByProjectId(id);
+        savedFilterRepository.deleteByProjectId(id);
+        notificationRepository.deleteByProjectId(id);
+        projectReadCache.invalidate(id);
+        // History is kept: a DELETED entry per issue lets the analytics export and the
+        // search indexer drop the issues the same way as a single issue delete does.
+        issues.forEach(issue -> historyService.recordDeleted(issue, current));
     }
 
     public ProjectResponse changeRole(String projectId, String targetUserId, ProjectRole newRole, User current) {

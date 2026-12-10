@@ -12,4 +12,5 @@ public interface NotificationRepository extends MongoRepository<Notification, St
     Page<Notification> findByUserIdAndRead(String userId, boolean read, Pageable pageable);
     List<Notification> findAllByUserIdAndRead(String userId, boolean read);
     long countByUserIdAndRead(String userId, boolean read);
+    void deleteByProjectId(String projectId);
 }

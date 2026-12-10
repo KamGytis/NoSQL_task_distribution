@@ -3,11 +3,18 @@ package lt.vu.tracker.service;
 import lt.vu.tracker.dto.request.CreateProjectRequest;
 import lt.vu.tracker.dto.request.UpdateProjectRequest;
 import lt.vu.tracker.dto.response.ProjectResponse;
+import lt.vu.tracker.model.Issue;
 import lt.vu.tracker.model.Project;
 import lt.vu.tracker.model.User;
+import lt.vu.tracker.repository.CommentRepository;
 import lt.vu.tracker.repository.InvitationRepository;
+import lt.vu.tracker.repository.IssueRepository;
+import lt.vu.tracker.repository.NotificationRepository;
 import lt.vu.tracker.repository.ProjectRepository;
+import lt.vu.tracker.repository.SavedFilterRepository;
+import lt.vu.tracker.repository.SprintRepository;
 import lt.vu.tracker.repository.UserRepository;
+import lt.vu.tracker.repository.WorklogRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -17,6 +24,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
 
+import java.util.List;
 import java.util.Optional;
 
 import static lt.vu.tracker.TestData.*;
@@ -31,6 +39,14 @@ class ProjectServiceTest {
     @Mock ProjectRepository projectRepository;
     @Mock InvitationRepository invitationRepository;
     @Mock UserRepository userRepository;
+    @Mock IssueRepository issueRepository;
+    @Mock SprintRepository sprintRepository;
+    @Mock CommentRepository commentRepository;
+    @Mock WorklogRepository worklogRepository;
+    @Mock SavedFilterRepository savedFilterRepository;
+    @Mock NotificationRepository notificationRepository;
+    @Mock IssueHistoryService historyService;
+    @Mock ProjectReadCache projectReadCache;
     ProjectService service;
 
     final User alice = user("u1", "alice@test.lt");
@@ -39,7 +55,9 @@ class ProjectServiceTest {
     @BeforeEach
     void setUp() {
         PermissionService permissions = new PermissionService(projectRepository);
-        service = new ProjectService(projectRepository, invitationRepository, userRepository, permissions);
+        service = new ProjectService(projectRepository, invitationRepository, userRepository, permissions,
+                issueRepository, sprintRepository, commentRepository, worklogRepository,
+                savedFilterRepository, notificationRepository, historyService, projectReadCache);
         when(projectRepository.save(any(Project.class))).thenAnswer(i -> i.getArgument(0));
     }
 
@@ -95,11 +113,27 @@ class ProjectServiceTest {
     }
 
     @Test
-    void deleteRemovesProjectAndItsInvitations() {
+    void deleteRemovesProjectAndEverythingInIt() {
         Project p = stub(project("p1", member("u1", ADMIN)));
+        Issue one = new Issue();
+        one.setId("i1");
+        Issue two = new Issue();
+        two.setId("i2");
+        when(issueRepository.findByProjectIdOrderByCreatedAtDesc("p1")).thenReturn(List.of(one, two));
+
         service.delete("p1", alice);
-        verify(invitationRepository).deleteByProjectId("p1");
+
         verify(projectRepository).delete(p);
+        verify(issueRepository).deleteByProjectId("p1");
+        verify(sprintRepository).deleteByProjectId("p1");
+        verify(commentRepository).deleteByProjectId("p1");
+        verify(worklogRepository).deleteByProjectId("p1");
+        verify(invitationRepository).deleteByProjectId("p1");
+        verify(savedFilterRepository).deleteByProjectId("p1");
+        verify(notificationRepository).deleteByProjectId("p1");
+        verify(projectReadCache).invalidate("p1");
+        verify(historyService).recordDeleted(one, alice);
+        verify(historyService).recordDeleted(two, alice);
     }
 
     @Test
@@ -107,6 +141,7 @@ class ProjectServiceTest {
         stub(project("p1", member("u1", ADMIN), member("u2", MEMBER)));
         assertStatus(() -> service.delete("p1", bob), 403);
         verify(projectRepository, never()).delete(any(Project.class));
+        verifyNoInteractions(issueRepository, sprintRepository, commentRepository, historyService);
     }
 
     //roles
