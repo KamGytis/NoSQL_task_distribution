@@ -279,3 +279,54 @@ a.issue-title:hover, a.issue-key:hover { text-decoration: underline; }
 .suggestions a { display: flex; gap: 10px; padding: 8px; border-radius: 6px; color: inherit; text-decoration: none; }
 .suggestions a:hover, .suggestions a:focus { background: #f3f4f6; }
 .pager { display: flex; justify-content: space-between; align-items: center; }
+
+/*  reports  */
+:root {
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-other: #8a8a8a;
+}
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.stat-tile {
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.stat-label { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: #6b7280; }
+.stat-value { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.legend { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.85rem; color: #4b5563; }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.chart-plot { position: relative; }
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart .grid { stroke: #eef0f3; stroke-width: 1; }
+.chart .baseline { stroke: #9ca3af; stroke-width: 1; }
+.chart .axis-label { fill: #6b7280; font-size: 11px; font-variant-numeric: tabular-nums; }
+.chart .hit { fill: transparent; outline: none; }
+.chart .hit.active { fill: rgba(31, 41, 55, 0.05); }
+.tooltip {
+  position: absolute;
+  top: 0;
+  pointer-events: none;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  padding: 8px 10px;
+  font-size: 0.85rem;
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tooltip-row { display: grid; grid-template-columns: 10px 1fr auto; align-items: center; gap: 6px; }
+.tooltip-value { font-variant-numeric: tabular-nums; font-weight: 600; }
+.tooltip-total { border-top: 1px solid #e5e7eb; padding-top: 4px; }
+details summary { cursor: pointer; color: #2563eb; font-size: 0.9rem; }
+.data-table { margin-top: 8px; font-variant-numeric: tabular-nums; }

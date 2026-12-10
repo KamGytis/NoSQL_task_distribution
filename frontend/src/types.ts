@@ -146,3 +146,14 @@ export interface IssueSuggestion {
     key: string
     title: string
 }
+
+export interface EventCount {
+    eventType: string
+    count: number
+}
+
+export interface DailyActivity {
+    day: string
+    eventType: string
+    count: number
+}
