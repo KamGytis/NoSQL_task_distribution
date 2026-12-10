@@ -3,8 +3,10 @@ import type { DragEvent, FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { getErrorMessage } from '../api/errors'
 import { createIssue, getBoard, transitionIssue } from '../api/issues'
+import LiveBadge from '../components/LiveBadge'
 import ProjectNav from '../components/ProjectNav'
 import { hasRole, statusLabel } from '../issues/helpers'
+import { useBoardUpdates } from '../realtime/useBoardUpdates'
 import type { Board as BoardData, BoardColumn, Issue, IssueStatus } from '../types'
 
 function statusOf(err: unknown): number | undefined {
@@ -40,6 +42,8 @@ export default function Board() {
         // eslint-disable-next-line react-hooks/set-state-in-effect
         void load()
     }, [load])
+
+    const live = useBoardUpdates(id, () => void load())
 
     if (!id) return null
 
@@ -113,7 +117,9 @@ export default function Board() {
             <ProjectNav projectId={id} projectKey={board.projectKey} projectName={board.projectName} />
 
             <div className="page-header">
-                <h1>Board</h1>
+                <h1>
+                    Board <LiveBadge status={live} />
+                </h1>
                 {canEdit && (
                     <button type="button" onClick={() => setShowForm((open) => !open)}>
                         {showForm ? 'Cancel' : 'New issue'}

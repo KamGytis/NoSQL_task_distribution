@@ -7,6 +7,8 @@ import lt.vu.tracker.model.User;
 import lt.vu.tracker.model.enums.SprintStatus;
 import lt.vu.tracker.repository.IssueRepository;
 import lt.vu.tracker.repository.SprintRepository;
+import lt.vu.tracker.realtime.BoardEvent;
+import lt.vu.tracker.realtime.BoardEventPublisher;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -31,8 +33,9 @@ class SprintServiceTest {
     private final PermissionService permissions = mock(PermissionService.class);
     private final SprintLock lock = mock(SprintLock.class);
     private final ProjectReadCache cache = mock(ProjectReadCache.class);
+    private final BoardEventPublisher boardEvents = mock(BoardEventPublisher.class);
     private final SprintService service = new SprintService(
-            sprints, issues, permissions, lock, cache
+            sprints, issues, permissions, lock, cache, boardEvents
     );
     private final User current = user("u1", "sprint-test@test.lt");
 
@@ -108,6 +111,7 @@ class SprintServiceTest {
         assertThat(response.sprintId()).isEqualTo(target.getId());
         verify(issues).save(issue);
         verify(cache).invalidate("p1");
+        verify(boardEvents).publish(new BoardEvent("p1", "DEMO-1", "SPRINT_CHANGED", "u1"));
     }
 
     @Test

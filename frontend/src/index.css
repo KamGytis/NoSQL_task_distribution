@@ -339,3 +339,22 @@ details summary { cursor: pointer; color: #2563eb; font-size: 0.9rem; }
 .profile dt { color: #6b7280; }
 .profile dd { margin: 0; }
 .archive-contents { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+
+/*  live updates  */
+h1 .live-badge { vertical-align: middle; margin-left: 8px; }
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: #4b5563;
+}
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: #9ca3af; }
+.live-live { background: #dcfce7; color: #166534; }
+.live-live .live-dot { background: #16a34a; }
+.live-offline { background: #fef3c7; color: #92400e; }
+.live-offline .live-dot { background: #d97706; }

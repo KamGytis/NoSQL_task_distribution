@@ -12,6 +12,8 @@ import lt.vu.tracker.repository.IssueHistoryRepository;
 import lt.vu.tracker.repository.IssueRepository;
 import lt.vu.tracker.repository.ProjectRepository;
 import lt.vu.tracker.repository.UserRepository;
+import lt.vu.tracker.realtime.BoardEvent;
+import lt.vu.tracker.realtime.BoardEventPublisher;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -38,8 +40,9 @@ class IssueHistoryServiceTest {
     private final IssueRepository issues = mock(IssueRepository.class);
     private final UserRepository users = mock(UserRepository.class);
     private final ProjectRepository projects = mock(ProjectRepository.class);
+    private final BoardEventPublisher boardEvents = mock(BoardEventPublisher.class);
     private final IssueHistoryService service =
-            new IssueHistoryService(history, issues, users, new PermissionService(projects));
+            new IssueHistoryService(history, issues, users, new PermissionService(projects), boardEvents);
 
     private final User alice = user("u1", "alice@test.lt");   // ADMIN
     private final User bob = user("u2", "bob@test.lt");       // MEMBER
@@ -108,6 +111,14 @@ class IssueHistoryServiceTest {
         FieldChange status = h.getChanges().get(2);
         assertThat(status.getOldValue()).isNull();
         assertThat(status.getNewValue()).isEqualTo("TODO");
+    }
+
+    @Test
+    void everyRecordedChangeIsAnnouncedToTheBoard() {
+        service.recordTransition(issue("Fix login", "desc", IssueStatus.IN_PROGRESS),
+                IssueStatus.TODO, IssueStatus.IN_PROGRESS, bob);
+
+        verify(boardEvents).publish(new BoardEvent("p1", "DEMO-1", "TRANSITIONED", "u2"));
     }
 
     @Test

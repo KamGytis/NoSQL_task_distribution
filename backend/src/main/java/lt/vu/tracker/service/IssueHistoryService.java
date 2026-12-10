@@ -14,6 +14,8 @@ import lt.vu.tracker.model.enums.ProjectRole;
 import lt.vu.tracker.repository.IssueHistoryRepository;
 import lt.vu.tracker.repository.IssueRepository;
 import lt.vu.tracker.repository.UserRepository;
+import lt.vu.tracker.realtime.BoardEvent;
+import lt.vu.tracker.realtime.BoardEventPublisher;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -41,6 +43,7 @@ public class IssueHistoryService {
     private final IssueRepository issueRepository;
     private final UserRepository userRepository;
     private final PermissionService permissionService;
+    private final BoardEventPublisher boardEvents;
 
     //  : called by IssueService after a change has been saved
 
@@ -109,6 +112,7 @@ public class IssueHistoryService {
         entry.setChanges(new ArrayList<>(changes));
         entry.setCreatedAt(Instant.now());
         historyRepository.insert(entry);     // insert, never save: history is append-only
+        boardEvents.publish(new BoardEvent(issue.getProjectId(), issue.getKey(), action.name(), actor.getId()));
     }
 
     private static void addIfChanged(List<FieldChange> changes, String field, String oldValue, String newValue) {

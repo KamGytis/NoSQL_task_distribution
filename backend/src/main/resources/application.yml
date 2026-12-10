@@ -30,6 +30,10 @@ server:
         http-only: true
         same-site: lax
 
+# Live board updates over WebSocket. Only these origins may connect (the browser sends the session cookie).
+realtime:
+  allowed-origins: ${REALTIME_ALLOWED_ORIGINS:http://localhost:5173}
+
 clickhouse:
   url: ${CLICKHOUSE_URL:jdbc:clickhouse://localhost:8123/tracker}
   username: ${CLICKHOUSE_USERNAME:tracker}
