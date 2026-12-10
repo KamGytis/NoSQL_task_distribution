@@ -19,6 +19,7 @@ services:
       CLICKHOUSE_PASSWORD: tracker
     volumes:
       - clickhouse_data:/var/lib/clickhouse
+      - ./clickhouse:/docker-entrypoint-initdb.d:ro
 
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:9.0.0

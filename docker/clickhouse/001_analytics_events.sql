@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS analytics_events
+CREATE TABLE IF NOT EXISTS tracker.analytics_events
 (
     event_id String,
     project_id String,
