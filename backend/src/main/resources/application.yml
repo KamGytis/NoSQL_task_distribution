@@ -44,3 +44,7 @@ search:
   sync:
     enabled: true
     delay-ms: 5000
+
+# Demo data for local development. Start with SEED_DEMO_DATA=true to fill an empty database.
+seed:
+  enabled: ${SEED_DEMO_DATA:false}
