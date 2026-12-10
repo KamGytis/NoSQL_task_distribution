@@ -20,6 +20,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Locale;
 import java.util.stream.Collectors;
 
 @Service
@@ -128,7 +129,8 @@ public class IssueService {
     }
 
     private Issue requireIssue(String key, User current, ProjectRole minimumRole) {
-        Issue issue = issueRepository.findByKey(key)
+        String normalised = key == null ? "" : key.trim().toUpperCase(Locale.ROOT);
+        Issue issue = issueRepository.findByKey(normalised)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Issue not found"
                 ));

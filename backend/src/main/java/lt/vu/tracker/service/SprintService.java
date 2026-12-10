@@ -18,6 +18,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 
 @Service
@@ -145,7 +146,8 @@ public class SprintService {
     }
 
     private Issue requireIssue(String issueKey) {
-        return issues.findByKey(issueKey).orElseThrow(() ->
+        String normalised = issueKey == null ? "" : issueKey.trim().toUpperCase(Locale.ROOT);
+        return issues.findByKey(normalised).orElseThrow(() ->
                 new ResponseStatusException(HttpStatus.NOT_FOUND, "Issue not found"));
     }
 

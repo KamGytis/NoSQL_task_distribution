@@ -67,6 +67,15 @@ class IssueTransitionTest {
     }
 
     @Test
+    void keysAreMatchedWhateverTheirCase() {
+        Issue issue = issueIn(TODO);
+
+        service.transition(" demo-1 ", IN_PROGRESS, bob);
+
+        assertThat(issue.getStatus()).isEqualTo(IN_PROGRESS);
+    }
+
+    @Test
     void anIssueCanTravelTheWholeWorkflow() {
         Issue issue = issueIn(TODO);
         service.transition("DEMO-1", IN_PROGRESS, bob);

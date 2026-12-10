@@ -103,7 +103,7 @@ class SprintServiceTest {
         when(issues.save(issue)).thenReturn(issue);
         Sprint target = sprint("p1", SprintStatus.PLANNED);
 
-        IssueResponse response = service.assign("DEMO-1", target.getId(), current);
+        IssueResponse response = service.assign("demo-1", target.getId(), current);
 
         assertThat(response.sprintId()).isEqualTo(target.getId());
         verify(issues).save(issue);
