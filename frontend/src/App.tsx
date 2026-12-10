@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import ProtectedRoute from './auth/ProtectedRoute'
 import AppLayout from './components/AppLayout'
+import Board from './pages/Board'
 import Login from './pages/Login'
 import ProjectSettings from './pages/ProjectSettings'
 import Projects from './pages/Projects'
@@ -14,6 +15,7 @@ export default function App() {
             <Route element={<ProtectedRoute />}>
                 <Route element={<AppLayout />}>
                     <Route path="/" element={<Projects />} />
+                    <Route path="/projects/:id/board" element={<Board />} />
                     <Route path="/projects/:id/settings" element={<ProjectSettings />} />
                 </Route>
             </Route>

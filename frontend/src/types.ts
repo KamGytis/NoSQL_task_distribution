@@ -58,3 +58,38 @@ export interface UpdateProjectPayload {
     name: string
     description: string | null
 }
+export type IssueStatus = 'TODO' | 'IN_PROGRESS' | 'DONE'
+
+export interface Issue {
+    id: string
+    key: string
+    projectId: string
+    title: string
+    description: string | null
+    status: IssueStatus
+    reporterId: string
+    assigneeId: string | null
+    createdAt: string
+    sprintId: string | null
+}
+
+export interface IssuePayload {
+    title: string
+    description: string | null
+}
+
+export interface BoardColumn {
+    status: IssueStatus
+    title: string
+    movesTo: IssueStatus[]
+    count: number
+    issues: Issue[]
+}
+
+export interface Board {
+    projectId: string
+    projectKey: string
+    projectName: string
+    myRole: ProjectRole | null
+    columns: BoardColumn[]
+}

@@ -1,4 +1,4 @@
-import type { Invitation, Project, ProjectRole, User } from '../types'
+import type { Board, Invitation, Issue, IssueStatus, Project, ProjectRole, User } from '../types'
 
 export const jonas: User = {
     id: '1',
@@ -34,4 +34,37 @@ export const pendingInvitation: Invitation = {
     status: 'PENDING',
     invitedByName: 'Anna Admin',
     createdAt: '2026-01-02T00:00:00Z',
+}
+export function makeIssue(overrides: Partial<Issue> = {}): Issue {
+    return {
+        id: 'is1',
+        key: 'DEMO-1',
+        projectId: 'p1',
+        title: 'Fix the login page',
+        description: 'It breaks on mobile',
+        status: 'TODO',
+        reporterId: 'u1',
+        assigneeId: null,
+        createdAt: '2026-01-03T00:00:00Z',
+        sprintId: null,
+        ...overrides,
+    }
+}
+
+export function makeBoard(myRole: ProjectRole = 'MEMBER', issues: Issue[] = [makeIssue()]): Board {
+    const column = (status: IssueStatus, title: string, movesTo: IssueStatus[]) => {
+        const inColumn = issues.filter((i) => i.status === status)
+        return { status, title, movesTo, count: inColumn.length, issues: inColumn }
+    }
+    return {
+        projectId: 'p1',
+        projectKey: 'DEMO',
+        projectName: 'Demo project',
+        myRole,
+        columns: [
+            column('TODO', 'To do', ['IN_PROGRESS']),
+            column('IN_PROGRESS', 'In progress', ['TODO', 'DONE']),
+            column('DONE', 'Done', ['IN_PROGRESS']),
+        ],
+    }
 }

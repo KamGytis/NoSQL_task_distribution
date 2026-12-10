@@ -200,7 +200,10 @@ export default function Projects() {
               <span className="muted">
                 {p.members.length} {p.members.length === 1 ? 'member' : 'members'}
               </span>
-                            <Link to={`/projects/${p.id}/settings`}>Settings</Link>
+                            <div className="actions">
+                                <Link to={`/projects/${p.id}/board`}>Board</Link>
+                                <Link to={`/projects/${p.id}/settings`}>Settings</Link>
+                            </div>
                         </div>
                     </li>
                 ))}
