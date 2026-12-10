@@ -1,4 +1,9 @@
 spring:
+  web:
+    error:
+      include-message: always
+      include-binding-errors: always
+      include-stacktrace: never
   mongodb:
     uri: mongodb://localhost:27017/tracker
   data:
@@ -23,10 +28,6 @@ server:
       cookie:
         http-only: true
         same-site: lax
-  error:
-    include-message: always
-    include-binding-errors: always
-    include-stacktrace: never
 
 clickhouse:
   url: ${CLICKHOUSE_URL:jdbc:clickhouse://localhost:8123/tracker}
