@@ -242,6 +242,7 @@ input:disabled, textarea:disabled { background: #f3f4f6; color: #6b7280; }
 .side-panel dl { margin: 0; display: flex; flex-direction: column; gap: 12px; }
 .side-panel dt { font-size: 0.8rem; color: #6b7280; margin-bottom: 4px; }
 .side-panel dd { margin: 0; }
+.side-panel dd .badge { align-self: flex-start; }
 .side-panel select { width: 100%; }
 .comment { border-top: 1px solid #e5e7eb; padding-top: 10px; display: flex; flex-direction: column; gap: 6px; }
 .comment:first-child { border-top: 0; padding-top: 0; }
