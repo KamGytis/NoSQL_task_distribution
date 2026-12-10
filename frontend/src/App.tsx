@@ -3,6 +3,7 @@ import ProtectedRoute from './auth/ProtectedRoute'
 import AppLayout from './components/AppLayout'
 import Backlog from './pages/Backlog'
 import Board from './pages/Board'
+import IssueDetail from './pages/IssueDetail'
 import Login from './pages/Login'
 import ProjectSettings from './pages/ProjectSettings'
 import Projects from './pages/Projects'
@@ -18,6 +19,7 @@ export default function App() {
                     <Route path="/" element={<Projects />} />
                     <Route path="/projects/:id/board" element={<Board />} />
                     <Route path="/projects/:id/backlog" element={<Backlog />} />
+                    <Route path="/issues/:key" element={<IssueDetail />} />
                     <Route path="/projects/:id/settings" element={<ProjectSettings />} />
                 </Route>
             </Route>

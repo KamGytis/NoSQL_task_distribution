@@ -128,8 +128,12 @@ export default function Backlog() {
             <ul className="issue-rows">
                 {issues.map((issue) => (
                     <li key={issue.id} className="issue-row">
-                        <span className="issue-key">{issue.key}</span>
-                        <span className="issue-title">{issue.title}</span>
+                        <Link to={`/issues/${issue.key}`} className="issue-key">
+                            {issue.key}
+                        </Link>
+                        <Link to={`/issues/${issue.key}`} className="issue-title">
+                            {issue.title}
+                        </Link>
                         <StatusBadge status={issue.status} />
                         {canEdit && (
                             <select

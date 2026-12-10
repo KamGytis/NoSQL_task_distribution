@@ -1,4 +1,4 @@
-import type { Board, Invitation, Issue, IssueStatus, Project, ProjectRole, Sprint, User } from '../types'
+import type { Board, Comment, HistoryEntry, Invitation, Issue, IssueStatus, Project, ProjectRole, Sprint, User } from '../types'
 
 export const jonas: User = {
     id: '1',
@@ -78,6 +78,33 @@ export function makeSprint(overrides: Partial<Sprint> = {}): Sprint {
         createdAt: '2026-01-04T00:00:00Z',
         startedAt: null,
         completedAt: null,
+        ...overrides,
+    }
+}
+
+export function makeComment(overrides: Partial<Comment> = {}): Comment {
+    return {
+        id: 'c1',
+        issueKey: 'DEMO-1',
+        author: { id: 'u2', firstName: 'Bob', lastName: 'Builder', email: 'bob@test.lt' },
+        text: 'I can reproduce this',
+        mentions: [],
+        createdAt: '2026-01-05T10:00:00Z',
+        editedAt: null,
+        canEdit: true,
+        canDelete: true,
+        ...overrides,
+    }
+}
+
+export function makeHistoryEntry(overrides: Partial<HistoryEntry> = {}): HistoryEntry {
+    return {
+        id: 'h1',
+        issueKey: 'DEMO-1',
+        action: 'TRANSITIONED',
+        actor: { id: 'u1', firstName: 'Alice', lastName: 'Admin', email: 'alice@test.lt' },
+        changes: [{ field: 'status', oldValue: 'TODO', newValue: 'IN_PROGRESS' }],
+        createdAt: '2026-01-05T11:00:00Z',
         ...overrides,
     }
 }

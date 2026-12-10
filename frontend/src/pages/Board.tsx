@@ -182,8 +182,12 @@ export default function Board() {
                                         setDropTarget(null)
                                     }}
                                 >
-                                    <span className="issue-key">{issue.key}</span>
-                                    <span className="issue-title">{issue.title}</span>
+                                    <Link to={`/issues/${issue.key}`} className="issue-key">
+                                        {issue.key}
+                                    </Link>
+                                    <Link to={`/issues/${issue.key}`} className="issue-title">
+                                        {issue.title}
+                                    </Link>
                                     {canEdit && (
                                         <div className="actions">
                                             {column.movesTo.map((to) => (
