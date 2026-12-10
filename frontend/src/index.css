@@ -235,3 +235,25 @@ input:disabled, textarea:disabled { background: #f3f4f6; color: #6b7280; }
 .issue-row .issue-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .issue-row select { padding: 4px 6px; font-size: 0.85rem; }
 .sprint-status { font-size: 0.75rem; font-weight: 600; color: #6b7280; text-transform: uppercase; }
+
+/*  issue detail  */
+.issue-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 20px; align-items: start; }
+.issue-description { white-space: pre-wrap; margin: 0; }
+.side-panel dl { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.side-panel dt { font-size: 0.8rem; color: #6b7280; margin-bottom: 4px; }
+.side-panel dd { margin: 0; }
+.side-panel select { width: 100%; }
+.comment { border-top: 1px solid #e5e7eb; padding-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.comment:first-child { border-top: 0; padding-top: 0; }
+.comment-meta, .comment-text { margin: 0; }
+.comment-text { white-space: pre-wrap; }
+.timeline { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 2px solid #e5e7eb; display: flex; flex-direction: column; gap: 12px; }
+.timeline p { margin: 0; }
+.changes { margin: 4px 0 0; padding-left: 18px; color: #4b5563; font-size: 0.9rem; }
+
+@media (max-width: 720px) {
+  .issue-layout { grid-template-columns: 1fr; }
+}
+a.issue-title { color: inherit; text-decoration: none; }
+a.issue-title:hover, a.issue-key:hover { text-decoration: underline; }
+.delete-issue { margin-top: 16px; width: 100%; }

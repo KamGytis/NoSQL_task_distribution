@@ -105,3 +105,39 @@ export interface Sprint {
     startedAt: string | null
     completedAt: string | null
 }
+
+export interface UserSummary {
+    id: string
+    firstName: string | null
+    lastName: string | null
+    email: string | null
+}
+
+export interface Comment {
+    id: string
+    issueKey: string
+    author: UserSummary | null
+    text: string
+    mentions: UserSummary[]
+    createdAt: string
+    editedAt: string | null
+    canEdit: boolean
+    canDelete: boolean
+}
+
+export interface FieldChange {
+    field: string
+    oldValue: string | null
+    newValue: string | null
+}
+
+export type HistoryAction = 'CREATED' | 'UPDATED' | 'TRANSITIONED' | 'DELETED'
+
+export interface HistoryEntry {
+    id: string
+    issueKey: string
+    action: HistoryAction
+    actor: UserSummary | null
+    changes: FieldChange[]
+    createdAt: string
+}
