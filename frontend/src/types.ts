@@ -141,3 +141,8 @@ export interface HistoryEntry {
     changes: FieldChange[]
     createdAt: string
 }
+
+export interface IssueSuggestion {
+    key: string
+    title: string
+}
