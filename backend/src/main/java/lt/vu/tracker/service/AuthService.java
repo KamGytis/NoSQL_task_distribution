@@ -11,18 +11,22 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Instant;
-import java.time.Year;
+import java.time.LocalDate;
 
 @Service
 @RequiredArgsConstructor
 public class AuthService {
+    private static final LocalDate EARLIEST_DATE_OF_BIRTH = LocalDate.of(1900, 1, 1);
+
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
     public UserResponse register(RegisterRequest req) {
         String email = req.email().trim().toLowerCase();
-        if (req.birthYear() > Year.now().getValue()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid birth year");
+        LocalDate born = req.dateOfBirth();
+        if (born.isBefore(EARLIEST_DATE_OF_BIRTH) || born.isAfter(LocalDate.now())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Date of birth must be between 1900-01-01 and today");
         }
         if (userRepository.existsByEmail(email)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Email already registered");
@@ -31,7 +35,7 @@ public class AuthService {
         user.setFirstName(req.firstName().trim());
         user.setLastName(req.lastName().trim());
         user.setEmail(email);
-        user.setBirthYear(req.birthYear());
+        user.setDateOfBirth(born);
         user.setPasswordHash(passwordEncoder.encode(req.password()));
         user.setCreatedAt(Instant.now());
         return UserResponse.from(userRepository.save(user));

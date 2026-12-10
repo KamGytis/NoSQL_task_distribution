@@ -22,7 +22,7 @@ public final class TestData {
         u.setFirstName("Test");
         u.setLastName("User");
         u.setEmail(email);
-        u.setBirthYear(2000);
+        u.setDateOfBirth(java.time.LocalDate.of(2000, 5, 14));
         return u;
     }
 

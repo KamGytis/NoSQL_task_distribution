@@ -13,7 +13,7 @@ vi.mock('../api/projects')
 
 function renderPage(userId = 'u1') {
     const auth: AuthContextValue = {
-        user: { id: userId, firstName: 'Alice', lastName: 'Admin', email: 'alice@test.lt', birthYear: 2000, createdAt: '' },
+        user: { id: userId, firstName: 'Alice', lastName: 'Admin', email: 'alice@test.lt', dateOfBirth: '2000-05-14', createdAt: '' },
         loading: false,
         login: vi.fn(),
         register: vi.fn(),

@@ -3,6 +3,7 @@ import type { FormEvent } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { getErrorMessage } from '../api/errors'
 import { useAuth } from '../auth/useAuth'
+import { todayIso } from '../util/dates'
 
 export default function Register() {
     const { user, register } = useAuth()
@@ -10,7 +11,7 @@ export default function Register() {
     const [form, setForm] = useState({
         firstName: '',
         lastName: '',
-        birthYear: '',
+        dateOfBirth: '',
         email: '',
         password: '',
         confirm: '',
@@ -39,7 +40,7 @@ export default function Register() {
             await register({
                 firstName: form.firstName,
                 lastName: form.lastName,
-                birthYear: Number(form.birthYear),
+                dateOfBirth: form.dateOfBirth,
                 email: form.email,
                 password: form.password,
             })
@@ -66,9 +67,9 @@ export default function Register() {
                     </label>
                 </div>
                 <label>
-                    Birth year
-                    <input type="number" min={1900} max={new Date().getFullYear()}
-                           value={form.birthYear} onChange={set('birthYear')} required />
+                    Date of birth
+                    <input type="date" min="1900-01-01" max={todayIso()}
+                           value={form.dateOfBirth} onChange={set('dateOfBirth')} required />
                 </label>
                 <label>
                     Email

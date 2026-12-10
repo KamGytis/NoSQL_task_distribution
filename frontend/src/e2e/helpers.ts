@@ -21,7 +21,7 @@ export async function register(
     await page.goto('/register')
     await page.getByLabel('First name').fill(firstName)
     await page.getByLabel('Last name').fill(lastName)
-    await page.getByLabel('Birth year').fill('2000')
+    await page.getByLabel('Date of birth').fill('2000-05-14')
     await page.getByLabel('Email').fill(email)
     await page.getByLabel('Password', { exact: true }).fill(password)
     await page.getByLabel('Confirm password').fill(confirm)

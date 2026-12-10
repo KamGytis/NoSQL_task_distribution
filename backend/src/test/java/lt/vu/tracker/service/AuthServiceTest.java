@@ -14,7 +14,7 @@ import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-import java.time.Year;
+import java.time.LocalDate;
 import java.util.Optional;
 
 import static lt.vu.tracker.TestData.assertStatus;
@@ -40,7 +40,7 @@ class AuthServiceTest {
     @Test
     void registerNormalisesEmailAndHashesPassword() {
         UserResponse res = service.register(
-                new RegisterRequest(" Jonas ", " Jonaitis ", 2000, "  Jonas@Test.LT ", "password123"));
+                new RegisterRequest(" Jonas ", " Jonaitis ", LocalDate.of(2000, 5, 14), "  Jonas@Test.LT ", "password123"));
 
         ArgumentCaptor<User> captor = ArgumentCaptor.forClass(User.class);
         verify(userRepository).save(captor.capture());
@@ -57,15 +57,31 @@ class AuthServiceTest {
     void registerRejectsDuplicateEmail() {
         when(userRepository.existsByEmail("a@test.lt")).thenReturn(true);
         assertStatus(() -> service.register(
-                new RegisterRequest("A", "B", 2000, "a@test.lt", "password123")), 409);
+                new RegisterRequest("A", "B", LocalDate.of(2000, 5, 14), "a@test.lt", "password123")), 409);
         verify(userRepository, never()).save(any());
     }
 
     @Test
-    void registerRejectsBirthYearInTheFuture() {
-        int future = Year.now().getValue() + 1;
+    void registerRejectsDateOfBirthInTheFuture() {
+        LocalDate tomorrow = LocalDate.now().plusDays(1);
         assertStatus(() -> service.register(
-                new RegisterRequest("A", "B", future, "a@test.lt", "password123")), 400);
+                new RegisterRequest("A", "B", tomorrow, "a@test.lt", "password123")), 400);
+        verify(userRepository, never()).save(any());
+    }
+
+    @Test
+    void registerRejectsDateOfBirthBefore1900() {
+        assertStatus(() -> service.register(
+                new RegisterRequest("A", "B", LocalDate.of(1899, 12, 31), "a@test.lt", "password123")), 400);
+        verify(userRepository, never()).save(any());
+    }
+
+    @Test
+    void registerStoresTheDateOfBirth() {
+        when(userRepository.save(any(User.class))).thenAnswer(i -> i.getArgument(0));
+        var res = service.register(
+                new RegisterRequest("A", "B", LocalDate.of(2000, 5, 14), "a@test.lt", "password123"));
+        assertThat(res.dateOfBirth()).isEqualTo(LocalDate.of(2000, 5, 14));
     }
 
     @Test

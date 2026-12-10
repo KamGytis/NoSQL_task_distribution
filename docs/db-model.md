@@ -25,7 +25,7 @@ erDiagram
         string passwordHash
         string firstName
         string lastName
-        int birthYear
+        date dateOfBirth
         date createdAt
     }
     projects {

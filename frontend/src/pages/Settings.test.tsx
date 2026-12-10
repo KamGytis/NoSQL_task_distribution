@@ -6,13 +6,14 @@ import { AuthContext } from '../auth/AuthContext'
 import type { AuthContextValue } from '../auth/AuthContext'
 import { makeAxiosError } from '../test/axiosError'
 import { jonas } from '../test/fixtures'
+import { formatDate } from '../util/dates'
 import Settings from './Settings'
 
 vi.mock('../api/users')
 
-function renderPage() {
+function renderPage(user = jonas) {
     const auth: AuthContextValue = {
-        user: jonas,
+        user,
         loading: false,
         login: vi.fn(),
         register: vi.fn(),
@@ -44,7 +45,14 @@ describe('Settings page', () => {
         const profile = screen.getByRole('region', { name: 'Profile' })
         expect(within(profile).getByText('Jonas Jonaitis')).toBeInTheDocument()
         expect(within(profile).getByText('jonas@test.lt')).toBeInTheDocument()
-        expect(within(profile).getByText('2000')).toBeInTheDocument()
+        expect(within(profile).getByText(formatDate('2000-05-14'))).toBeInTheDocument()
+    })
+
+    it('says when an older account has no date of birth', () => {
+        renderPage({ ...jonas, dateOfBirth: null })
+
+        const profile = screen.getByRole('region', { name: 'Profile' })
+        expect(within(profile).getByText('Not set')).toBeInTheDocument()
     })
 
     it('downloads the data archive as user-data.zip', async () => {

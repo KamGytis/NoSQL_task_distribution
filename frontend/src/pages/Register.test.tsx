@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -34,7 +34,7 @@ function setup() {
 async function fillForm(ue: UE, password = 'password123', confirm = password) {
     await ue.type(screen.getByLabelText('First name'), 'Jonas')
     await ue.type(screen.getByLabelText('Last name'), 'Jonaitis')
-    await ue.type(screen.getByLabelText('Birth year'), '2000')
+    fireEvent.change(screen.getByLabelText('Date of birth'), { target: { value: '2000-05-14' } })
     await ue.type(screen.getByLabelText('Email'), 'jonas@test.lt')
     await ue.type(screen.getByLabelText('Password'), password)
     await ue.type(screen.getByLabelText('Confirm password'), confirm)
@@ -53,7 +53,7 @@ describe('Register page', () => {
         expect(register).toHaveBeenCalledWith({
             firstName: 'Jonas',
             lastName: 'Jonaitis',
-            birthYear: 2000,
+            dateOfBirth: '2000-05-14',
             email: 'jonas@test.lt',
             password: 'password123',
         })

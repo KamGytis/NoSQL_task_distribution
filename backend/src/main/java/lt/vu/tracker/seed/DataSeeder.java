@@ -127,7 +127,7 @@ public class DataSeeder implements ApplicationRunner {
             user.setLastName(person.lastName());
             user.setEmail(person.email());
             user.setPasswordHash(hash);
-            user.setBirthYear(person.birthYear());
+            user.setDateOfBirth(person.dateOfBirth());
             user.setCreatedAt(daysAgo(now, 50));
             people.put(person.handle(), users.insert(user));
         }

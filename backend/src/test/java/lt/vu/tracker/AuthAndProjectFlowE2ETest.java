@@ -114,7 +114,7 @@ class AuthAndProjectFlowE2ETest {
 
     private static String registerJson(String email, String password) {
         return """
-                {"firstName":"Test","lastName":"User","birthYear":2000,"email":"%s","password":"%s"}
+                {"firstName":"Test","lastName":"User","dateOfBirth":"2000-05-14","email":"%s","password":"%s"}
                 """.formatted(email, password);
     }
 

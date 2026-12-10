@@ -5,7 +5,7 @@ export const jonas: User = {
     firstName: 'Jonas',
     lastName: 'Jonaitis',
     email: 'jonas@test.lt',
-    birthYear: 2000,
+    dateOfBirth: '2000-05-14',
     createdAt: '2026-01-01T00:00:00Z',
 }
 

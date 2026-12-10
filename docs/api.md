@@ -50,7 +50,7 @@ Validation errors (400) also list each failing field in `errors[]` with `field` 
 
 | Method | Endpoint | Role | Description |
 |---|---|---|---|
-| POST | `/auth/register` | none | Create an account. Body: `firstName`, `lastName`, `birthYear` (≥ 1900), `email`, `password` (8 to 72 characters). 201 with the user |
+| POST | `/auth/register` | none | Create an account. Body: `firstName`, `lastName`, `dateOfBirth` (ISO date such as `2000-05-14`, from 1900-01-01 to today), `email`, `password` (8 to 72 characters). 201 with the user |
 | POST | `/auth/login` | none | Body: `email`, `password`. Sets the `SESSION` cookie. 200 with the user, 401 on wrong credentials |
 | POST | `/auth/logout` | Any | Ends the session. 204 |
 | GET | `/users/me` | Any | The logged-in user |
