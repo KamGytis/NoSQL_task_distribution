@@ -12,5 +12,6 @@ public interface IssueRepository extends MongoRepository<Issue, String> {
     List<Issue> findByProjectIdOrderByCreatedAtDesc(String projectId);
     List<Issue> findByProjectIdAndSprintIdIsNullOrderByCreatedAtDesc(String projectId);
     List<Issue> findByProjectIdAndSprintIdOrderByCreatedAtDesc(String projectId, String sprintId);
+    void deleteByProjectId(String projectId);
 
 }

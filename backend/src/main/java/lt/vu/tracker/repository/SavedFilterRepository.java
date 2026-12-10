@@ -10,4 +10,6 @@ public interface SavedFilterRepository extends MongoRepository<SavedFilter, Stri
     List<SavedFilter> findByOwnerIdOrderByCreatedAtDescIdDesc(String ownerId);
 
     Optional<SavedFilter> findByIdAndOwnerId(String id, String ownerId);
+
+    void deleteByProjectId(String projectId);
 }

@@ -44,7 +44,8 @@ class InvitationServiceTest {
     void setUp() {
         PermissionService permissions = new PermissionService(projectRepository);
         ProjectService projectService =
-                new ProjectService(projectRepository, invitationRepository, userRepository, permissions);
+                new ProjectService(projectRepository, invitationRepository, userRepository, permissions,
+                        null, null, null, null, null, null, null, null);
         service = new InvitationService(invitationRepository, projectRepository, userRepository,
                 permissions, projectService);
         when(projectRepository.save(any(Project.class))).thenAnswer(i -> i.getArgument(0));

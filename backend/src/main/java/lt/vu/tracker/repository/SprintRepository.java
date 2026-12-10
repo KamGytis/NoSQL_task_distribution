@@ -10,4 +10,6 @@ public interface SprintRepository extends MongoRepository<Sprint, String> {
     List<Sprint> findByProjectIdOrderByCreatedAtDesc(String projectId);
 
     boolean existsByProjectIdAndStatus(String projectId, SprintStatus status);
+
+    void deleteByProjectId(String projectId);
 }
