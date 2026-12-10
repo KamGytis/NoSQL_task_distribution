@@ -76,7 +76,9 @@ Entries from older revisions expire automatically.
 ## Elasticsearch issue index
 
 The tracker-issues-v1 index is defined in
-docker/elasticsearch/issues-index.json.
+backend/src/main/resources/elasticsearch/issues-index.json.
+The backend creates the index with this mapping when it does not exist yet,
+before it indexes the first document.
 
 | Field | Mapping |
 |---|---|

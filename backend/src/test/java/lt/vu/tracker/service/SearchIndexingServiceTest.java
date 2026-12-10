@@ -86,4 +86,15 @@ class SearchIndexingServiceTest {
                 any(Query.class), any(Update.class), eq(IssueHistory.class)
         );
     }
+
+    @Test
+    void unavailableIndexSkipsTheBatch() {
+        doThrow(new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE))
+                .when(elasticsearch).ensureIndex();
+
+        assertThat(service.syncPending()).isZero();
+
+        verify(elasticsearch, never()).index(anyString(), anyLong(), anyMap());
+        verify(mongo, never()).updateFirst(any(Query.class), any(Update.class), eq(IssueHistory.class));
+    }
 }

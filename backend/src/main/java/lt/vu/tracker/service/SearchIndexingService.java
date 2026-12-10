@@ -25,6 +25,13 @@ public class SearchIndexingService {
     private final ElasticsearchGateway elasticsearch;
 
     public int syncPending() {
+        try {
+            elasticsearch.ensureIndex();
+        } catch (ResponseStatusException exception) {
+            log.warn("Search index is not ready, indexing will be retried: {}", exception.getReason());
+            return 0;
+        }
+
         Query pending = Query.query(
                         Criteria.where("searchIndexed").ne(true)
                 ).with(Sort.by(Sort.Direction.ASC, "createdAt", "id"))
