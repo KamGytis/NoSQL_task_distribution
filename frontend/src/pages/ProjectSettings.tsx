@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { getErrorMessage } from '../api/errors'
 import { changeMemberRole, deleteProject, getProject, inviteMember, removeMember, updateProject } from '../api/projects'
 import { useAuth } from '../auth/useAuth'
+import ProjectNav from '../components/ProjectNav'
 import { roleLabel } from '../projects/helpers'
 import type { Project, ProjectRole } from '../types'
 
@@ -147,7 +148,7 @@ export default function ProjectSettings() {
 
     return (
         <main>
-            <Link to="/">← Projects</Link>
+            <ProjectNav projectId={id} projectKey={project.key} projectName={project.name} />
             <h1>{project.name}</h1>
 
             {error && <p role="alert">{error}</p>}
