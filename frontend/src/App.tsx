@@ -8,6 +8,7 @@ import Login from './pages/Login'
 import ProjectSettings from './pages/ProjectSettings'
 import Projects from './pages/Projects'
 import Register from './pages/Register'
+import Search from './pages/Search'
 
 export default function App() {
     return (
@@ -19,6 +20,7 @@ export default function App() {
                     <Route path="/" element={<Projects />} />
                     <Route path="/projects/:id/board" element={<Board />} />
                     <Route path="/projects/:id/backlog" element={<Backlog />} />
+                    <Route path="/projects/:id/search" element={<Search />} />
                     <Route path="/issues/:key" element={<IssueDetail />} />
                     <Route path="/projects/:id/settings" element={<ProjectSettings />} />
                 </Route>

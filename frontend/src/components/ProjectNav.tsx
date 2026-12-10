@@ -9,6 +9,7 @@ interface Props {
 const TABS = [
     { to: 'board', label: 'Board' },
     { to: 'backlog', label: 'Backlog' },
+    { to: 'search', label: 'Search' },
     { to: 'settings', label: 'Settings' },
 ]
 
