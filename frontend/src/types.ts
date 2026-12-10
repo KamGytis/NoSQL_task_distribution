@@ -93,3 +93,15 @@ export interface Board {
     myRole: ProjectRole | null
     columns: BoardColumn[]
 }
+
+export type SprintStatus = 'PLANNED' | 'ACTIVE' | 'COMPLETED'
+
+export interface Sprint {
+    id: string
+    projectId: string
+    name: string
+    status: SprintStatus
+    createdAt: string
+    startedAt: string | null
+    completedAt: string | null
+}

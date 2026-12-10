@@ -1,4 +1,4 @@
-import type { Board, Invitation, Issue, IssueStatus, Project, ProjectRole, User } from '../types'
+import type { Board, Invitation, Issue, IssueStatus, Project, ProjectRole, Sprint, User } from '../types'
 
 export const jonas: User = {
     id: '1',
@@ -66,5 +66,18 @@ export function makeBoard(myRole: ProjectRole = 'MEMBER', issues: Issue[] = [mak
             column('IN_PROGRESS', 'In progress', ['TODO', 'DONE']),
             column('DONE', 'Done', ['IN_PROGRESS']),
         ],
+    }
+}
+
+export function makeSprint(overrides: Partial<Sprint> = {}): Sprint {
+    return {
+        id: 's1',
+        projectId: 'p1',
+        name: 'Sprint 1',
+        status: 'PLANNED',
+        createdAt: '2026-01-04T00:00:00Z',
+        startedAt: null,
+        completedAt: null,
+        ...overrides,
     }
 }
