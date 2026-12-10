@@ -214,3 +214,24 @@ input:disabled, textarea:disabled { background: #f3f4f6; color: #6b7280; }
 @media (max-width: 720px) {
   .board { grid-template-columns: 1fr; }
 }
+
+.status-todo { background: #f3f4f6; color: #374151; }
+.status-progress { background: #dbeafe; color: #1e40af; }
+.status-done { background: #dcfce7; color: #166534; }
+
+/*  backlog  */
+.sprint-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.sprint-header h2 { margin: 0; display: flex; align-items: center; gap: 8px; }
+.sprint-active { border: 1px solid #93c5fd; }
+.issue-rows { list-style: none; margin: 0; padding: 0; }
+.issue-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 4px;
+  border-top: 1px solid #e5e7eb;
+}
+.issue-row:first-child { border-top: 0; }
+.issue-row .issue-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.issue-row select { padding: 4px 6px; font-size: 0.85rem; }
+.sprint-status { font-size: 0.75rem; font-weight: 600; color: #6b7280; text-transform: uppercase; }
