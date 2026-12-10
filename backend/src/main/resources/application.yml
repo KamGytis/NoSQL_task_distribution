@@ -44,3 +44,7 @@ search:
   sync:
     enabled: true
     delay-ms: 5000
+
+# Live board updates over WebSocket. Only these origins may connect (the browser sends the session cookie).
+realtime:
+  allowed-origins: ${REALTIME_ALLOWED_ORIGINS:http://localhost:5173}

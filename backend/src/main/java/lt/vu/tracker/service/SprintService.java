@@ -11,6 +11,8 @@ import lt.vu.tracker.model.enums.ProjectRole;
 import lt.vu.tracker.model.enums.SprintStatus;
 import lt.vu.tracker.repository.IssueRepository;
 import lt.vu.tracker.repository.SprintRepository;
+import lt.vu.tracker.realtime.BoardEvent;
+import lt.vu.tracker.realtime.BoardEventPublisher;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -28,6 +30,7 @@ public class SprintService {
     private final PermissionService permissions;
     private final SprintLock lock;
     private final ProjectReadCache projectReadCache;
+    private final BoardEventPublisher boardEvents;
 
     public SprintResponse create(String projectId, CreateSprintRequest request, User current) {
         permissions.requireRole(projectId, current.getId(), ProjectRole.ADMIN);
@@ -81,6 +84,7 @@ public class SprintService {
             issue.setSprintId(sprintId);
             Issue saved = issues.save(issue);
             projectReadCache.invalidate(saved.getProjectId());
+            boardEvents.publish(new BoardEvent(saved.getProjectId(), saved.getKey(), "SPRINT_CHANGED", current.getId()));
             return IssueResponse.from(saved);
         });
     }
@@ -97,6 +101,7 @@ public class SprintService {
             issue.setSprintId(null);
             Issue saved = issues.save(issue);
             projectReadCache.invalidate(saved.getProjectId());
+            boardEvents.publish(new BoardEvent(saved.getProjectId(), saved.getKey(), "SPRINT_CHANGED", current.getId()));
             return IssueResponse.from(saved);
         });
     }

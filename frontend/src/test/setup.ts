@@ -1,5 +1,14 @@
 import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
-import { afterEach } from 'vitest'
+import { afterEach, beforeEach, vi } from 'vitest'
+import { FakeWebSocket } from './websocket'
 
-afterEach(() => cleanup())
+beforeEach(() => {
+    FakeWebSocket.instances = []
+    vi.stubGlobal('WebSocket', FakeWebSocket)
+})
+
+afterEach(() => {
+    cleanup()
+    vi.unstubAllGlobals()
+})

@@ -1,10 +1,11 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import * as issuesApi from '../api/issues'
 import { makeAxiosError } from '../test/axiosError'
 import { makeBoard, makeIssue } from '../test/fixtures'
+import { FakeWebSocket } from '../test/websocket'
 import Board from './Board'
 
 vi.mock('../api/issues')
@@ -87,5 +88,20 @@ describe('Board page', () => {
         renderPage()
 
         expect(await screen.findByRole('heading', { name: 'Project not found' })).toBeInTheDocument()
+    })
+
+    it('reloads when someone else changes the board', async () => {
+        renderPage()
+        await screen.findByRole('region', { name: 'To do' })
+        expect(FakeWebSocket.last.url).toMatch(/\/api\/v1\/projects\/p1\/board\/live$/)
+
+        act(() => FakeWebSocket.last.open())
+        expect(screen.getByRole('status')).toHaveTextContent('Live')
+        vi.mocked(issuesApi.getBoard).mockResolvedValue(makeBoard('MEMBER', [makeIssue({ status: 'DONE' })]))
+        act(() => FakeWebSocket.last.send({ projectId: 'p1', issueKey: 'DEMO-1', type: 'TRANSITIONED', actorId: 'u2' }))
+
+        const done = screen.getByRole('region', { name: 'Done' })
+        expect(await within(done).findByText('DEMO-1')).toBeInTheDocument()
+        expect(issuesApi.getBoard).toHaveBeenCalledTimes(2)
     })
 })

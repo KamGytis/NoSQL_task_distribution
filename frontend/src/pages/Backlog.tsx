@@ -13,9 +13,11 @@ import {
     moveToBacklog,
     startSprint,
 } from '../api/sprints'
+import LiveBadge from '../components/LiveBadge'
 import ProjectNav from '../components/ProjectNav'
 import StatusBadge from '../components/StatusBadge'
 import { hasRole } from '../issues/helpers'
+import { useBoardUpdates } from '../realtime/useBoardUpdates'
 import type { Issue, Project, Sprint } from '../types'
 
 const BACKLOG = ''
@@ -72,6 +74,8 @@ export default function Backlog() {
         // eslint-disable-next-line react-hooks/set-state-in-effect
         void load()
     }, [load])
+
+    const live = useBoardUpdates(id, () => void load())
 
     if (!id) return null
     if (loadError?.notFound) {
@@ -160,7 +164,9 @@ export default function Backlog() {
         <div className="stack-lg">
             <ProjectNav projectId={id} projectKey={project.key} projectName={project.name} />
             <div className="page-header">
-                <h1>Backlog</h1>
+                <h1>
+                    Backlog <LiveBadge status={live} />
+                </h1>
             </div>
 
             {error && <p className="error">{error}</p>}
