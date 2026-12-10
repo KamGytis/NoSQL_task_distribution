@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { getErrorMessage } from '../api/errors'
 import { downloadUserData } from '../api/users'
+import { formatDate } from '../util/dates'
 import { useAuth } from '../auth/useAuth'
 
 const ARCHIVE_NAME = 'user-data.zip'
@@ -60,8 +61,8 @@ export default function Settings() {
                     </dd>
                     <dt>Email</dt>
                     <dd>{user.email}</dd>
-                    <dt>Birth year</dt>
-                    <dd>{user.birthYear}</dd>
+                    <dt>Date of birth</dt>
+                    <dd>{user.dateOfBirth ? formatDate(user.dateOfBirth) : 'Not set'}</dd>
                     <dt>Member since</dt>
                     <dd>{new Date(user.createdAt).toLocaleDateString(undefined, { dateStyle: 'long' })}</dd>
                 </dl>

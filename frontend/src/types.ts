@@ -3,7 +3,8 @@ export interface User {
     firstName: string
     lastName: string
     email: string
-    birthYear: number
+    /** ISO date, e.g. 2000-05-14. Empty for accounts made before dates of birth were stored. */
+    dateOfBirth: string | null
     createdAt: string
 }
 
@@ -15,7 +16,8 @@ export interface LoginPayload {
 export interface RegisterPayload extends LoginPayload {
     firstName: string
     lastName: string
-    birthYear: number
+    /** ISO date, e.g. 2000-05-14 */
+    dateOfBirth: string
 }
 export type ProjectRole = 'ADMIN' | 'MEMBER' | 'VIEWER'
 

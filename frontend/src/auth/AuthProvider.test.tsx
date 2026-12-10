@@ -21,7 +21,7 @@ function Probe() {
                     register({
                         firstName: 'Jonas',
                         lastName: 'Jonaitis',
-                        birthYear: 2000,
+                        dateOfBirth: '2000-05-14',
                         email: 'jonas@test.lt',
                         password: 'password123',
                     })

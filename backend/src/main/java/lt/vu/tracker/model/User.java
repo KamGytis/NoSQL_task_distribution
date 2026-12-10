@@ -8,6 +8,7 @@ import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.Instant;
+import java.time.LocalDate;
 
 @Document("users")
 @Getter @Setter @NoArgsConstructor
@@ -19,6 +20,6 @@ public class User {
     @Indexed(unique = true)
     private String email;
     private String passwordHash;
-    private Integer birthYear;
+    private LocalDate dateOfBirth;
     private Instant createdAt;
 }

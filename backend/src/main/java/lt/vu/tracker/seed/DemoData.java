@@ -3,6 +3,7 @@ package lt.vu.tracker.seed;
 import lt.vu.tracker.model.enums.IssueStatus;
 import lt.vu.tracker.model.enums.ProjectRole;
 
+import java.time.LocalDate;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -27,7 +28,7 @@ public final class DemoData {
     private DemoData() {
     }
 
-    public record Person(String handle, String firstName, String lastName, int birthYear) {
+    public record Person(String handle, String firstName, String lastName, LocalDate dateOfBirth) {
         public String email() {
             return handle + EMAIL_DOMAIN;
         }
@@ -52,11 +53,11 @@ public final class DemoData {
     }
 
     public static final List<Person> PEOPLE = List.of(
-            new Person("ruta", "Rūta", "Kazlauskienė", 1990),
-            new Person("mantas", "Mantas", "Petrauskas", 1996),
-            new Person("egle", "Eglė", "Jankauskaitė", 1998),
-            new Person("tomas", "Tomas", "Vaitkus", 1993),
-            new Person("ieva", "Ieva", "Stankevičiūtė", 2001)
+            new Person("ruta", "Rūta", "Kazlauskienė", LocalDate.of(1990, 3, 14)),
+            new Person("mantas", "Mantas", "Petrauskas", LocalDate.of(1996, 7, 2)),
+            new Person("egle", "Eglė", "Jankauskaitė", LocalDate.of(1998, 11, 23)),
+            new Person("tomas", "Tomas", "Vaitkus", LocalDate.of(1993, 1, 30)),
+            new Person("ieva", "Ieva", "Stankevičiūtė", LocalDate.of(2001, 5, 9))
     );
 
     public static final List<ProjectSeed> PROJECTS = List.of(
